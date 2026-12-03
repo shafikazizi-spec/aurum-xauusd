@@ -14,4 +14,4 @@ Serve the `repositories` folder over HTTP or HTTPS. For example, run `py -m http
 
 ## GitHub Pages
 
-The workflow in `.github/workflows/pages.yml` publishes the static site from `repositories/` whenever code is pushed to `main`. The expected site URL is <https://shafikazizi.github.io/aurum-xauusd/>.
+The workflow in `.github/workflows/pages.yml` publishes the static site from `repositories/` whenever code is pushed to `main`. The site URL is <https://shafikazizi-spec.github.io/aurum-xauusd/>.
