@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#080c12" />
+  <title>Aurum — XAUUSD Technical Analysis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="live.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Aurum home"><span class="brand-mark">A</span><span>AURUM<span class="brand-muted"> / ANALYTICS</span></span></a>
+      <div class="topbar-center"><span class="pulse-dot" id="connectionDot"></span><span id="connectionStatus">DATA SIMULASI</span><i></i><span class="market-clock" id="marketClock">--:--:-- UTC</span></div>
+      <div class="topbar-right"><span class="demo-label"><span></span> AKAUN DEMO</span><button class="icon-button" title="Tetapan" aria-label="Tetapan">⚙</button><button class="avatar">AZ</button></div>
+    </header>
+
+    <div class="workspace">
+      <section class="main-column">
+        <div class="instrument-row">
+          <div class="instrument-title"><div class="gold-icon">Au</div><div><div class="symbol-line"><h1>XAUUSD</h1><span class="pair-tag">GOLD / USD</span><span class="market-badge"><b></b> SPOT</span></div><p>Emas berbanding Dolar AS <span class="dot-sep">·</span> Pasaran OTC</p></div></div>
+          <div class="price-overview"><div><span class="eyebrow" id="priceLabel">MEMUAT XAU/USD</span><div class="price-value" id="lastPrice">2,384.62</div></div><div class="change-pill" id="priceChange">+0.00 <span>(+0.00%)</span></div></div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-toolbar">
+            <div class="timeframes" role="group" aria-label="Pilih timeframe"><button data-tf="M1" class="tf-btn">M1</button><button data-tf="M3" class="tf-btn">M3</button><button data-tf="M5" class="tf-btn">M5</button><button data-tf="M15" class="tf-btn">M15</button><button data-tf="H1" class="tf-btn active">H1</button><button data-tf="H4" class="tf-btn">H4</button><button data-tf="D1" class="tf-btn">D1</button></div>
+            <span class="toolbar-divider"></span>
+            <button class="tool-btn active" data-tool="cursor" title="Kursor"><span class="cursor-icon">↖</span><span>Kursor</span></button>
+            <button class="tool-btn" data-tool="horizontal" title="Lukis garisan mendatar"><span class="line-icon"></span><span>Garisan</span></button>
+            <button class="tool-btn" data-tool="zone" title="Lukis kotak zon"><span class="rect-icon"></span><span>Kotak zon</span></button>
+            <span class="toolbar-divider"></span>
+            <div class="drawing-type" id="drawingType"><button class="type-option selected" data-kind="buy"><b></b> BUY</button><button class="type-option" data-kind="sell"><b></b> SELL</button></div>
+            <div class="toolbar-spacer"></div>
+            <button class="icon-button chart-action" id="resetView" title="Tetapkan semula carta" aria-label="Tetapkan semula carta">⤢</button>
+            <button class="icon-button chart-action" id="clearDrawings" title="Padam lukisan" aria-label="Padam lukisan">⌫</button>
+          </div>
+          <div class="chart-info"><div class="ohlc"><span>XAUUSD</span><span id="ohlcText">O 2,381.40 <b>H 2,386.22</b> <i>L 2,379.86</i> C 2,384.62</span></div><div class="chart-legend"><span><i class="legend-buy"></i>Demand / Support</span><span><i class="legend-sell"></i>Supply / Resistance</span></div></div>
+          <div class="chart-stage" id="chartStage"><canvas id="chartCanvas" aria-label="Carta candlestick XAUUSD"></canvas><div class="chart-tooltip" id="chartTooltip"></div><div class="chart-hint" id="chartHint">PILIH ALAT LUKISAN, KEMUDIAN LUKIS DI ATAS CARTA</div><div class="chart-watermark"><span>Au</span><b>XAUUSD</b><small id="watermarkTf">1H</small></div></div>
+          <div class="chart-footer"><div class="range-tabs"><button class="active">1D</button><button>1W</button><button>1M</button><button>3M</button></div><span class="chart-source" id="dataSource">MENYAMBUNG SUMBER LIVE…</span><div class="chart-footer-right"><span>Harga dalam USD</span><span class="mono">▱  Auto</span></div></div>
+        </div>
+        <div class="bottom-stats"><div class="stat-item"><span>TINGGI CARTA</span><b id="high24">2,392.80</b></div><div class="stat-item"><span>RENDAH CARTA</span><b id="low24">2,371.16</b></div><div class="stat-item"><span>JULAT PAPARAN</span><b id="dailyRange">21.64 <small>USD</small></b></div><div class="stat-item"><span>VOLATILITI</span><b class="volatility"><i></i><i></i><i></i><i></i><i></i><small> SEDERHANA</small></b></div></div>
+      </section>
+
+      <aside class="sidebar">
+        <div class="side-heading"><div><span class="eyebrow">ANALISIS PASARAN</span><h2>Zon utama</h2></div><button class="refresh-btn" id="refreshZones" title="Kira semula zon">↻</button></div>
+        <p class="side-description">Kawasan Support & Resistance terdekat berdasarkan struktur harga.</p>
+        <div class="zone-summary"><div><span class="summary-icon buy-icon">↗</span><span><small>ZON BUY</small><b id="buyCount">02 kawasan</b></span></div><div><span class="summary-icon sell-icon">↘</span><span><small>ZON SELL</small><b id="sellCount">02 kawasan</b></span></div></div>
+        <section class="zone-section"><div class="section-heading"><span class="section-indicator buy-indicator"></span><h3>ZON BUY</h3><span class="section-caption">SUPPORT / DEMAND</span></div><div class="zone-list" id="buyZones"></div></section>
+        <section class="zone-section sell-section"><div class="section-heading"><span class="section-indicator sell-indicator"></span><h3>ZON SELL</h3><span class="section-caption">RESISTANCE / SUPPLY</span></div><div class="zone-list" id="sellZones"></div></section>
+        <div class="insight-card"><div class="insight-head"><span class="sparkle">✳</span><span>RINGKASAN TEKNIKAL</span><span class="live-label">LIVE</span></div><p id="insightText">Harga bergerak menghampiri kawasan rintangan. Perhatikan tindak balas harga untuk pengesahan arah seterusnya.</p><div class="insight-foot"><span>STRUKTUR SEMASA</span><b id="trendLabel">BULLISH</b></div></div>
+        <div class="side-note"><span>ⓘ</span> Zon dikira automatik daripada swing high & low. Data untuk tujuan pendidikan sahaja.</div>
+      </aside>
+    </div>
+    <footer class="app-footer"><span>© 2026 AURUM ANALYTICS</span><span>PLATFORM ANALISIS TEKNIKAL <i>·</i> BUKAN NASIHAT KEWANGAN</span><span class="footer-status"><b></b> <span id="footerConnection">DATA SIMULASI</span></span></footer>
+  </main>
+  <div class="modal-backdrop" id="settingsModal" aria-hidden="true"><section class="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle"><button class="modal-close" id="closeSettings" aria-label="Tutup">×</button><span class="eyebrow">SUMBER DATA PASARAN</span><h2 id="settingsTitle">Sumber data live</h2><p class="modal-copy">Suapan awam XAU/USD disambungkan secara automatik tanpa API key; harga dikemas kini kira-kira setiap 60 saat. Anda juga boleh masukkan API key Twelve Data. Buka aplikasi melalui localhost atau HTTPS.</p><label for="apiKeyInput">API KEY TWELVE DATA (PILIHAN)</label><div class="key-input-row"><input id="apiKeyInput" type="password" placeholder="Masukkan API key jika ada" autocomplete="off"><button id="toggleKey" type="button" aria-label="Papar API key">PAPAR</button></div><div class="key-note"><span>ⓘ</span><span>Harga spot awam ialah kadar rujukan indikatif dan mungkin berbeza daripada harga broker.</span></div><div class="modal-error" id="connectionError"></div><div class="modal-actions"><button class="disconnect-btn" id="publicFeed">Guna suapan awam</button><button class="connect-btn" id="connectFeed">Sambung Twelve Data</button></div><a class="provider-link" href="https://twelvedata.com/pricing" target="_blank" rel="noreferrer">Maklumat API Twelve Data ↗</a></section></div>
+  <script src="app.js"></script>
+</body>
+</html>
