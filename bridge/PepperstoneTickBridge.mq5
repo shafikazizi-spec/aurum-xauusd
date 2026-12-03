@@ -7,7 +7,7 @@ input string FeedToken = "REPLACE-WITH-THE-WORKER-FEED-TOKEN";
 input string SymbolToSend = "XAUUSD";
 input int RequestTimeoutMs = 1200;
 
-ulong last_sent_msc = 0;
+long last_sent_msc = 0;
 string last_error = "";
 
 int OnInit()
@@ -34,7 +34,7 @@ void OnTimer()
    if(!SymbolInfoTick(SymbolToSend, tick) || tick.time_msc <= last_sent_msc) return;
 
    string body = StringFormat(
-      "{\"symbol\":\"XAUUSD\",\"bid\":%s,\"ask\":%s,\"time_msc\":%I64u}",
+      "{\"symbol\":\"XAUUSD\",\"bid\":%s,\"ask\":%s,\"time_msc\":%I64d}",
       DoubleToString(tick.bid, (int)SymbolInfoInteger(SymbolToSend, SYMBOL_DIGITS)),
       DoubleToString(tick.ask, (int)SymbolInfoInteger(SymbolToSend, SYMBOL_DIGITS)),
       tick.time_msc
